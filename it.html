@@ -373,6 +373,7 @@ section{position:relative;border-bottom:1px solid var(--ink)}
 .cal-dim{position:absolute;top:176px;left:var(--s);width:calc(var(--e) - var(--s));height:20px;border-left:1px solid var(--ink);border-right:1px solid var(--ink)}
 .cal-dim::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px solid var(--ink)}
 .cal-dim span{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--paper);padding:0 6px;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.cal.end .cal-dim span{left:auto;right:0;transform:none}
 .cal-jaw,.cal-head,.cal-spec,.cal-dim{transition:left .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1), background-color .4s}
 .cal-tip{margin:0 0 18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
 .cal-cards{display:flex;gap:8px;align-items:stretch}
@@ -650,7 +651,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
 
 /* plate IV: printer */
 .printer{margin-top:clamp(20px, 3vw, 32px)}
-.pr-frame{aspect-ratio:640/420;background:#16181b}
+.pr-frame{aspect-ratio:4/3;background:#16181b}
 .pr-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pr-ctl{display:flex;align-items:center;gap:12px;margin-top:10px}
 .pr-ctl .slide{flex:1;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
@@ -765,13 +766,159 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
 .counter{position:fixed;right:max(16px, env(safe-area-inset-right, 0px));bottom:calc(16px + env(safe-area-inset-bottom, 0px));z-index:20;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:7px 10px;pointer-events:none;transition:opacity .2s}
 .counter b{color:var(--orange);font-weight:500}
 .counter[hidden]{display:none}
+
+/* ===== 2027 upgrade ===== */
+/* bar: solid once the specimen is behind you, with a ruler that reads your position */
+.topbar{transition:background-color .25s}
+.topbar.solid{background:rgba(242,242,239,.985);pointer-events:auto}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;opacity:0;transition:opacity .25s;border-bottom:1px solid var(--ink);background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 12px)}
+.topbar.solid::after{opacity:1}
+.tb-prog{position:absolute;left:0;bottom:0;height:7px;width:100%;background:var(--orange);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:1;opacity:0}
+.topbar.solid .tb-prog{opacity:1}
+.tb-now{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px;white-space:nowrap;overflow:hidden;opacity:0;transition:opacity .25s}
+.topbar.solid .tb-now{opacity:1}
+.tb-now i{font-family:var(--serif);font-size:1.5rem;line-height:1;color:var(--orange)}
+.tb-now b{font-family:var(--display);font-weight:800;font-size:1.15rem;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:900px){.tb-now{display:none}}
+/* contact and CV carry a soft warm light once the page scrolls, so a recruiter finds them at a glance */
+.links{isolation:isolate}
+.links a.ct,.links a.cv{position:relative;font-weight:600;transition:background-color .25s,color .25s}
+.topbar.solid .links a.ct{background:var(--ink);color:var(--paper)}
+.topbar.solid .links a.ct:hover{background:var(--orange);color:#fff}
+.links a.cv:hover{background:var(--ink);color:var(--paper)}
+.links a.ct::before,.links a.cv::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:3px;pointer-events:none;opacity:0;transition:opacity .5s;box-shadow:0 0 10px 2px rgba(255,150,50,.6),0 0 26px 9px rgba(255,130,40,.36)}
+.topbar.solid .links a.ct::before,.topbar.solid .links a.cv::before{opacity:1;animation:tb-glow 3.6s ease-in-out .5s infinite}
+@keyframes tb-glow{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.topbar.solid .links a::before{animation:none!important}}
+@media (min-width:721px){.links a.ct,.links a.cv{font-size:13px;padding:6px 14px}}
+@media (max-width:360px){.links a.ct,.links a.cv{padding-inline:7px}.links .lang b,.links .lang a{padding-inline:5px}}
+/* opening: name, portrait, claim and actions share the first screen */
+@media (min-width:760px){
+  .specimen .hero-content{gap:clamp(14px,2.6vh,30px);padding-bottom:clamp(24px,4vh,48px);min-height:min(100svh,1000px);grid-template-rows:auto 1fr auto}
+  .specimen .name{align-self:end}
+  .specimen .hero-foot{grid-template-columns:minmax(0,1fr)}
+  .specimen .puck-slot{display:none}
+  .specimen .claim{max-width:none;font-size:clamp(1.7rem,3.5vw,3.2rem)}
+  .specimen .hero-cta{margin-top:16px}
+  .specimen .hint{margin-top:12px}
+  .puck{width:var(--puck,240px);top:var(--puck-top,160px);bottom:auto}
+}
+.lens{z-index:4}
+.tensile .mode{text-transform:none}
+/* Plate I is a pan and ends over a fire. Plate II sits in the orange solution */
+#plate-1{--fire:clamp(400px,76svh,720px);padding-bottom:calc(var(--fire)*.72)}
+#plate-2{position:relative;isolation:isolate;background:#f58a12;border-top:1px solid var(--ink);--rule:rgba(13,15,18,.42);--ink-2:#1b1714}
+#plate-2+.plate,#plate-2+*{border-top:0}
+#plate-2 .solution{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#plate-2 .solution>div{position:sticky;top:0;height:100svh;max-height:100%;overflow:hidden;background:var(--orange) url(images/solution-still.webp) center/cover}
+#plate-2 .solution canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fire{position:absolute;left:0;bottom:-1px;width:100%;height:var(--fire);z-index:-1;pointer-events:none;display:block}
+#plate-2 .numeral{color:#6f1a00}
+/* the pass hangs in the opening, in colour */
+.specimen .surface{z-index:1}
+.specimen .etched{z-index:2}
+.hero-tag{--bw:min(50vw,210px);position:absolute;z-index:0;top:0;right:max(26px,7vw);width:var(--bw)}
+.hero-tag .pz-id img{filter:none;object-position:50% 30%}
+.hero-tag .pz-sleeve{box-shadow:0 26px 34px -18px rgba(13,15,18,.45), inset 0 1px 0 #fff}
+.hero-tag .pz-id dt{color:#66686e}
+.ct-split{display:block}
+@media (max-width:759px){
+  .specimen .surface{pointer-events:none}
+  .specimen .surface a{pointer-events:auto}
+  .specimen .puck-slot{width:100%;aspect-ratio:auto;height:430px}
+}
+@media (min-width:760px){
+  .hero-tag{--bw:clamp(168px,min(18cqi,(100svh - 330px)*.5),272px);z-index:3;right:calc(max(0px,(100cqi - 1360px)/2) + 58px)}
+  .specimen .hero-content{padding-right:calc(40px + clamp(168px,min(18cqi,(100svh - 330px)*.5),272px) + 58px)}
+}
+#plate-2 .datasheet .big dd span{color:#6f1a00}
+#plate-2 .datasheet,#plate-2 .fig figcaption{color:var(--ink)}
+#plate-2 .bench{--ink-2:#4b5059;--rule:#c9cbd0}
+
+/* ---------- grounds: every section stands on one grain of the etched specimen ---------- */
+:root{--cut:64px}
+@media (max-width:700px){:root{--cut:38px}}
+#contents,.plate,#history,#elements,#appendix,.interlude,.cta-band,.contact{position:relative;isolation:isolate;border-bottom:0}
+.ground{position:absolute;inset:calc(var(--cut)*-1) 0 0;z-index:-1;pointer-events:none;background:var(--gr,var(--paper))}
+.g-in{position:sticky;top:0;height:100vh;height:100lvh;max-height:100%;overflow:hidden}
+.ground[data-g=spectrum] .g-in{position:absolute;inset:0;height:auto}
+.ground.still .g-in{position:absolute;inset:0;height:auto;max-height:none}
+.ground canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.edge-line{position:absolute;left:0;top:calc(var(--cut)*-2);width:100%;height:calc(var(--cut)*4);z-index:-1;pointer-events:none;overflow:visible;fill:none;stroke:#0d0f12;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.interlude{overflow:visible}
+.cta-band{background:none;padding-bottom:calc(clamp(26px,4vw,44px) + var(--cut));padding-top:clamp(26px,4vw,44px)}
+.cta-band .ground{--gr:var(--orange)}
+.contact,.interlude{background:none}.contact .ground,.interlude .ground{--gr:var(--bakelite)}
+#plate-2{background:none;border-top:0;padding-bottom:calc(clamp(56px,8vw,110px) + var(--cut))}#plate-2 .solution{top:calc(var(--cut)*-1);background:#f58a12}
+#plate-1{--gr:#17181b;--paper:#17181b;--ink:#f5f1e6;--ink-2:#c9c4b6;--rule:rgba(245,241,230,.28);--rule-soft:rgba(245,241,230,.18);--hi:#ffb52e;color:var(--ink)}
+#leadership{--gr:#f2b944;--ink-2:#45320c;--rule:rgba(13,15,18,.34);--rule-soft:rgba(13,15,18,.22);--hi:#9a1f00}
+#history{--gr:#dfe2e6;--ink-2:#24282f;--hi:#b52c00}
+#plate-3{--gr:#11122b;--paper:#11122b;--ink:#f4f1e9;--ink-2:#bfc1d8;--rule:rgba(244,241,233,.3);--rule-soft:rgba(244,241,233,.2);--hi:#ff7a45;color:var(--ink)}
+#plate-4{--gr:#063030;--paper:#063030;--ink:#f1f3ec;--ink-2:#bcd6d0;--rule:rgba(241,243,236,.32);--rule-soft:rgba(241,243,236,.2);--hi:#ffa568;color:var(--ink)}
+#ai-map{--gr:#4b1730;--paper:#4b1730;--ink:#fbefe9;--ink-2:#e6c2c8;--rule:rgba(251,239,233,.34);--rule-soft:rgba(251,239,233,.22);--hi:#ffb27a;color:var(--ink)}
+#elements{--gr:#0b0c10;--paper:#0b0c10;--ink:#f4f1e9;--ink-2:#b9bbc3;--rule:rgba(244,241,233,.3);--rule-soft:#33353c;color:var(--ink)}
+#plate-1,#plate-3,#plate-4,#leadership,#ai-map,#history{--c-hi:var(--hi)}
+:is(#plate-1,#plate-3,#plate-4,#leadership,#ai-map,#history) :is(.numeral,.datasheet .big dd span,.quote p,.method .i,.ai-bg h3,.stats div:nth-child(2) b,.notes li){--orange-t:var(--hi)}
+:is(#plate-1,#plate-3,#plate-4,#leadership,#ai-map,#history) :is(.numeral,.datasheet .big dd span,.method .i,.ai-bg h3,.stats div:nth-child(2) b),:is(#plate-3,#leadership) .quote p::before,:is(#plate-3,#leadership) .quote p::after{color:var(--hi)}
+:is(#plate-3,#leadership) .quote{border-left-color:var(--hi)}
+/* panels that keep their own paper inside a coloured section */
+.tensile,.pt-card,.nucleus,.drop,.cal-card:not([aria-pressed="true"]),.cal{--ink:#0d0f12;--ink-2:#4b5059;--paper:#f2f2ef;--rule:#b8bcc2;--rule-soft:#d3d6da;color:var(--ink)}
+#plate-1 .frame,#leadership .frame,#history .cal-card{box-shadow:0 18px 30px -22px rgba(13,15,18,.55)}
+#leadership .fig figcaption,#plate-1 .fig figcaption{color:var(--ink)}
+#elements .cell{background:#111318}#elements button.cell{background:#f4f1e9;color:#0d0f12}#elements button.cell small{color:#5d6068}
+#elements button.cell:hover,#elements button.cell[aria-pressed="true"]{background:var(--orange);color:#fff}#elements button.cell[aria-pressed="true"] small,#elements button.cell:hover small{color:#fff}
+#elements .pf{background:#0b0c10}#elements .pf[aria-pressed="true"]{background:#f4f1e9;color:#0d0f12}#elements .pf[aria-pressed="true"] b{color:#c23200}
+#elements .pt-scroll{padding:8px;margin:-8px;background:rgba(11,12,16,.55)}
+.xrd .x-lab{background:var(--paper)}
+.g-note{margin:clamp(34px,5vw,64px) auto 0;font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.35;color:var(--ink-2)}
+.g-note span{display:block;max-width:56ch;margin-left:auto;text-align:right}
+.g-note a{text-underline-offset:3px}
+#elements .g-note span{width:fit-content;background:#0b0c10;padding:6px 10px}
+.interlude .g-note{color:#a9aa9c}
+#contents .toc-key{margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--ink-2)}
+/* contents: each numeral sits on the grain its section is made of */
+.toc .n{width:52px;height:52px;display:grid;place-items:center;font-size:1.35rem;color:#fff;background:var(--g);clip-path:polygon(var(--pg));transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.toc a:hover .n,.toc a:focus-visible .n{color:var(--gc,#fff);transform:rotate(14deg) scale(1.12)}
+.toc a{grid-template-columns:4rem minmax(0,1fr) auto}
+.toc li:nth-child(1){--g:radial-gradient(circle at 64% 66%,#ffd36a 0 9%,#e39a17 10% 24%,#1d1e22 26%);--pg:18% 6%,78% 0,100% 44%,80% 96%,26% 100%,0 52%}
+.toc li:nth-child(2){--g:#f58a12;--pg:8% 18%,56% 0,96% 22%,100% 78%,48% 100%,4% 74%}
+.toc li:nth-child(3){--g:#3a4fae;--pg:26% 0,88% 12%,100% 60%,66% 100%,12% 90%,0 36%}
+.toc li:nth-child(4){--g:#1f6f70;--pg:4% 28%,44% 0,94% 10%,100% 66%,70% 100%,14% 92%}
+.toc li:nth-child(5){--g:#e9b949;--gc:#0d0f12;--pg:22% 4%,72% 0,100% 34%,90% 88%,38% 100%,0 64%}.toc li:nth-child(5) .n{color:#0d0f12}
+.toc li:nth-child(6){--g:#8e3357;--pg:10% 8%,62% 0,100% 30%,86% 94%,30% 100%,0 60%}
+.toc li:nth-child(7){--g:linear-gradient(110deg,#c9ccd1 5%,#e2c67c 30%,#a8608a 55%,#5a7fc4 85%);--gc:#0d0f12;--pg:30% 0,90% 16%,100% 70%,58% 100%,6% 82%,0 26%}.toc li:nth-child(7) .n{color:#0d0f12}
+.toc li:nth-child(8) .n{font-size:1.12rem;text-shadow:0 0 4px #000,0 0 4px #000,0 0 6px #000}
+.toc li:nth-child(8){--g:linear-gradient(90deg,#0b0c10 12%,#6a4cff 13% 17%,#0b0c10 18% 44%,#27d17f 45% 49%,#0b0c10 50% 70%,#ff9a2e 71% 76%,#0b0c10 77% 84%,#ff3a24 85% 91%,#0b0c10 92%);--pg:6% 10%,54% 0,100% 20%,94% 82%,44% 100%,0 70%}
+@media (max-width:640px){.toc a{grid-template-columns:3.2rem minmax(0,1fr) auto}.toc .n{width:44px;height:44px}}
+@media (hover:none) and (min-width:641px){.toc a{grid-template-columns:4rem minmax(0,1fr) auto auto}}
+/* headings arrive etched and are polished to a mirror */
+.h-display.etch-in{color:transparent;background-image:linear-gradient(100deg,var(--ink) 0 48%,transparent 52%),var(--grain,none);background-size:220% 100%,560px auto;background-position:100% 0,0 0;-webkit-background-clip:text;background-clip:text}
+/* the grains stay long enough to be read as grains, then the polish crosses the words slowly */
+.h-display.etch-in.go{background-position:0 0,0 0;transition:background-position 1.35s cubic-bezier(.45,.1,.4,1) .3s}
+/* pan in 3D */
+.pan3d{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.pan-frame .seal{width:clamp(96px,25%,176px);right:3%;top:3%;pointer-events:none}
+/* fig I.2 fills its frame */
+.drop svg text{font-family:var(--mono);font-size:10.5px;fill:var(--ink)}
+.drop svg #theta{font-family:var(--serif);font-size:18px;fill:var(--orange)}
+/* tensile rig read-outs, same LCD family as the caliper */
+.t-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink);background:#121315;color:#8e8f93}
+.t-read div{padding:12px 16px 13px;display:grid;gap:6px}
+.t-read div+div{border-left:1px solid #2e3035}
+.t-read span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.t-read b{justify-self:start;min-width:6.6em;text-align:right;font-family:var(--mono);font-weight:500;font-size:clamp(1.05rem,2.2vw,1.55rem);line-height:1;color:#1c2416;background:linear-gradient(#b9c4a4,#a5b190);padding:7px 9px;box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+.t-read b small{font-size:.6em;margin-left:.35em}
+.tensile canvas{aspect-ratio:980/470}
+@media (max-width:560px){.t-read div{padding:10px 9px}.t-read b{min-width:0;width:100%}.t-read span{font-size:9.5px}}
+.pt-frac{font-style:italic}
+@media (prefers-reduced-motion: reduce){.h-display.etch-in{color:inherit;background:none}}
 </style>
 
 </head>
 <body>
-<div class="topbar">
+<div class="topbar"><i class="tb-prog" aria-hidden="true"></i>
   <div class="wrap">
-    <a class="stamp" href="#top" aria-label="Torna su"><b>SP</b><span class="st-up" aria-hidden="true">↑</span><span class="st-a">Torna su</span></a>
+    <a class="stamp" href="#top" aria-label="Torna su"><b>SP</b><span class="st-up" aria-hidden="true">↑</span><span class="st-a">Torna su</span></a><span class="tb-now" aria-hidden="true"><i></i><b></b></span>
     <nav class="links" aria-label="Sezioni">
       <span class="lang" role="group" aria-label="Lingua"><a href="index.html" hreflang="en" lang="en">EN</a><b aria-current="true">IT</b></span><div class="menu"><button type="button" class="menu-btn" id="menu-btn" aria-label="Sezioni" aria-expanded="false" aria-controls="menu-panel"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-t">Sezioni</span></button>
         <div class="menu-panel" id="menu-panel" hidden><span class="mp-k">Sezioni dell’atlante</span><a href="#contents"><b>·</b><span>Indice</span></a><a href="#plate-1"><b>I</b><span>R&amp;S</span></a><a href="#plate-2"><b>II</b><span>Batterie</span></a><a href="#plate-3"><b>III</b><span>Proprietà meccaniche</span></a><a href="#plate-4"><b>IV</b><span>Laboratorio e prototipazione</span></a><a href="#leadership"><b>V</b><span>Leadership</span></a><a href="#ai-map"><b>VI</b><span>Ricerca sull’IA</span></a><a href="#history"><b>VII</b><span>Percorso</span></a><a href="#elements"><b>VIII</b><span>Elementi</span></a></div></div><a class="ct" href="#contact">Contatti</a><a class="cv" href="Sina_Pourbahari_CV_IT.pdf" target="_blank" rel="noopener">CV</a>
@@ -792,7 +939,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
         <div>
           <p class="claim">Metallurgista per formazione. <em>Project lead</em> per esperienza.</p>
           <div class="hero-cta"><a class="btn primary" href="mailto:sinapourbahari19@gmail.com?subject=Ciao%20Sina">Scrivimi</a><a class="btn" href="Sina_Pourbahari_CV_IT.pdf" target="_blank" rel="noopener">Scarica il CV</a><a class="btn ghost" href="#contact">Contatti</a></div>
-          <p class="hint"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5 17 17"/></svg><span class="fine">Muovi la lente sul campione</span><span class="touch">Trascina la lente sul campione</span></p>
+          <p class="hint"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5 17 17"/></svg><span class="fine">Muovi la lente. Clicca per fondere e solidificare di nuovo</span><span class="touch">Trascina la lente. Tocca per fondere e solidificare di nuovo</span></p>
         </div>
         <div class="puck-slot" aria-hidden="true"></div>
       </div>
@@ -800,24 +947,25 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
   </div>
   <div class="etched" aria-hidden="true"><canvas id="etch"></canvas></div>
   <div class="lens" aria-hidden="true"><span class="readout"><b>×500</b> attaccato<br><span id="coord">x 0.00  y 0.00 mm</span></span></div>
-  <figure class="puck" aria-label="Ritratto di Sina Pourbahari inglobato in resina">
-    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="bk" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#2a2b2f"/><stop offset=".7" stop-color="#141517"/><stop offset="1" stop-color="#0b0b0c"/></radialGradient>
-      </defs>
-      <circle cx="150" cy="156" r="146" fill="#000" opacity=".22"/>
-      <circle cx="150" cy="150" r="146" fill="url(#bk)"/>
-      <circle cx="150" cy="150" r="146" fill="none" stroke="#3a3b3f" stroke-width="1"/>
-    </svg>
-    <svg class="pk-ring" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><path id="rim" d="M150 150 m-122 0 a122 122 0 1 1 244 0 a122 122 0 1 1 -244 0"/></defs><text font-family="IBM Plex Mono, monospace" font-size="11.5" letter-spacing="3.2" fill="#9a9a9e"><textPath href="#rim">SINA POURBAHARI · CAMPIONE SP-2027 · MILANO · MATERIALI E METALLURGIA · </textPath></text></svg>
-    <svg class="pk-front" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
-      <defs><clipPath id="pc"><circle cx="150" cy="150" r="96"/></clipPath></defs>
-      <circle cx="150" cy="150" r="100" fill="#0b0b0c"/>
-      <image href="images/portrait-sina.webp" x="54" y="40" width="192" height="240" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>
-      <circle cx="150" cy="150" r="96" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>
-      <path d="M70 100 A92 92 0 0 1 120 62" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
-    </svg>
-  </figure>
+  <div class="hang-tag hero-tag" data-drop="128">
+      <div class="pz-pend">
+        <div class="pz-strap" aria-hidden="true"><span>SP-2027 · SP-2027 · SP-2027 · SP-2027 · SP-2027 · SP-2027 · </span></div>
+        <div class="pz-card">
+          <i class="pz-clip" aria-hidden="true"></i>
+          <div class="pz-sleeve">
+            <div class="pz-id">
+              <p class="pz-h"><b>Pass</b><small>Nº SP-2027</small></p>
+              <img src="images/portrait-sina.webp" alt="Sina Pourbahari" width="600" height="750" fetchpriority="high" draggable="false">
+              <dl>
+                <div><dt>Inizio</dt><dd>feb 2027</dd></div>
+                <div><dt>Sede</dt><dd>Milano, Italia</dd></div>
+                <div><dt>Permesso</dt><dd>Italia</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 </section>
 
 <section class="glance" aria-label="In sintesi">
@@ -852,6 +1000,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
 </section>
 
 <section id="contents" class="sec">
+  <div class="ground edge" aria-hidden="true"></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="label"><span>Indice</span><span>Atlante, 2019–2027</span></div>
     <div class="contents" style="margin-top:clamp(28px, 4vw, 48px)">
@@ -869,21 +1018,23 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
           </ul>
         </div>
       </div>
-      <ol class="toc">
+      <div><ol class="toc">
         <li><a href="#plate-1"><span class="n">I</span><span class="t">Un rivestimento antiaderente bloccato<small>Rivestimenti · Elihome LLC · 2026</small></span><span class="w" aria-hidden="true" style="--l:24%"><img src="images/coating-beads-row.webp" alt="" loading="lazy" style="object-position:55% 50%"></span><span class="p">p. 01</span></a></li>
-        <li><a href="#plate-2"><span class="n">II</span><span class="t">Litio senza acido<small>Materiali per batterie · PoliMi · 2024–2026</small></span><span class="w" aria-hidden="true"><img src="images/leachate.webp" alt="" loading="lazy" style="object-position:50% 62%"></span><span class="p">p. 02</span></a></li>
+        <li><a href="#plate-2"><span class="n">II</span><span class="t">Litio senza acidi forti<small>Materiali per batterie · PoliMi · 2025–2026</small></span><span class="w" aria-hidden="true"><img src="images/leachate.webp" alt="" loading="lazy" style="object-position:50% 62%"></span><span class="p">p. 02</span></a></li>
         <li><a href="#plate-3"><span class="n">III</span><span class="t">Magnesio, fino alla rottura<small>Metalli e compositi · Teheran · 2020–2023</small></span><span class="w" aria-hidden="true"><img src="images/tensile-test.webp" alt="" loading="lazy" style="object-position:50% 42%"></span><span class="p">p. 03</span></a></li>
         <li><a href="#plate-4"><span class="n">IV</span><span class="t">Laboratorio e prototipazione<small>CAD · stampa 3D · messa in servizio</small></span><span class="w" aria-hidden="true"><img src="images/cad-helical-section.webp" alt="" loading="lazy"></span><span class="p">p. 04</span></a></li>
         <li><a href="#leadership"><span class="n">V</span><span class="t">Costruire il team<small>Leadership · Elihome LLC · 2026</small></span><span class="w" aria-hidden="true"><img src="images/leading-presentation.webp" alt="" loading="lazy" style="object-position:45% 22%"></span><span class="p">p. 05</span></a></li>
         <li><a href="#ai-map"><span class="n">VI</span><span class="t">Mappare l’ecosistema IA<small>Ricerca sull’IA · Elihome LLC · 2026</small></span><span class="w" aria-hidden="true"><img src="images/ai-circuit.webp" alt="" loading="lazy" style="object-position:50% 50%"></span><span class="p">p. 06</span></a></li>
         <li><a href="#history"><span class="n">VII</span><span class="t">Storia di lavorazione<small>Sei ruoli, due paesi</small></span><span class="w" aria-hidden="true" style="--l:56%"><img src="images/portrait-sina.webp" alt="" loading="lazy" style="object-position:50% 30%"></span><span class="p">p. 07</span></a></li>
         <li><a href="#elements"><span class="n">VIII</span><span class="t">Indice degli elementi<small>I tredici con cui ho lavorato</small></span><span class="w tag" aria-hidden="true"><span><b>Li</b><small>3 · 6.94</small></span></span><span class="p">p. 08</span></a></li>
-      </ol>
+      </ol><p class="toc-key">Ogni sezione poggia su un grano del campione qui sopra, nel colore di quel grano.</p></div>
     </div>
   </div>
 </section>
 
 <section class="plate" id="plate-1" data-plate="I">
+  <div class="ground edge" data-g="drops" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <canvas id="fire" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="plate-head"><span class="numeral" aria-hidden="true">I</span><div><span class="mono">Tavola I · Rivestimenti · Elihome LLC, Milano · 2026</span><h2 class="h-display">Un antiaderente<br>bloccato</h2></div></div>
     <div class="plate-body">
@@ -946,29 +1097,30 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
               </svg>
             </div>
           </div>
-          <figcaption><b>Fig. I.1</b>Solo illustrazione. L’acqua forma gocce sul nuovo rivestimento. Il sigillo indica un potenziale brevetto, non un brevetto concesso.</figcaption>
+          <figcaption><b>Fig. I.1</b>Muovi il cursore per inclinare la padella e far incontrare le gocce. Illustrazione. Il sigillo indica un potenziale brevetto.</figcaption>
         </figure>
         <figure class="fig span-5 drop-fig">
           <div class="frame drop" id="drop">
             <div class="drop-head"><span>Perché l’antiaderente funziona</span><span id="drop-state">Perla</span></div>
-            <svg viewBox="0 0 320 210" role="img" aria-label="Una goccia d’acqua su una superficie. Sull’acciaio nudo si spande; su un rivestimento a bassa energia si raccoglie in una sfera.">
+            <svg viewBox="0 0 320 330" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Una goccia d’acqua su una superficie. Su una superficie non rivestita si spande; su un rivestimento a bassa energia si raccoglie in una sfera.">
               <defs>
                 <linearGradient id="dropg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f5"/><stop offset="1" stop-color="#9fb8d6"/></linearGradient>
               </defs>
-              <rect x="0" y="150" width="320" height="60" fill="#c9cdd3"/>
-              <rect x="0" y="146" width="320" height="4" id="coat-layer" fill="#ff4f1a" opacity="0.85"/>
-              <line x1="0" y1="146" x2="320" y2="146" stroke="#0d0f12" stroke-width="1.2"/>
-              <ellipse id="shadow" cx="160" cy="148" rx="60" ry="4" fill="#0d0f12" opacity=".12"/>
+              <g id="coat-layer" style="transform-origin:0 236px"><rect x="0" y="132" width="320" height="110" fill="#ff4f1a"/>
+                <text x="160" y="192" text-anchor="middle" style="fill:#fff;font-size:15px">Nuovo rivestimento</text></g>
+              <path d="M0 238l12-5 9 6 13-7 10 5 14-6 9 7 12-4 11 5 13-7 10 6 12-5 13 6 9-6 14 5 10-6 12 7 11-6 13 5 10-6 12 6 13-5 9 6 12-6 14 5 10-6 11 7 12-5 L322 238V330H0Z" fill="#c9cdd3" stroke="#0d0f12" stroke-width="1.2"/>
+              <line x1="0" y1="132" x2="320" y2="132" stroke="#0d0f12" stroke-width="1.2" class="cl"/>
+              <ellipse id="shadow" cx="160" cy="134" rx="60" ry="4" fill="#0d0f12" opacity=".12"/>
               <path id="drop-path" d="" fill="url(#dropg)" stroke="#0d0f12" stroke-width="1.4"/>
               <path id="drop-shine" d="" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
               <path id="angle-arc" d="" fill="none" stroke="#ff4f1a" stroke-width="1.6"/>
               <line id="tangent" x1="0" y1="0" x2="0" y2="0" stroke="#ff4f1a" stroke-width="1.2" stroke-dasharray="4 3"/>
               <text id="theta" x="0" y="0" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="18" fill="#ff4f1a">θ</text>
             </svg>
-            <label class="drop-ctrl" for="surf"><span>Acciaio nudo</span><input type="range" id="surf" min="0" max="100" value="100" aria-label="Superficie: da acciaio nudo a rivestimento antiaderente"><span>Antiaderente</span></label>
+            <label class="drop-ctrl" for="surf"><span>Non rivestito</span><input type="range" id="surf" min="0" max="100" value="100" aria-label="Superficie: da non rivestita ad antiaderente"><span>Antiaderente</span></label>
             <p class="drop-note" id="drop-note">Bassa energia superficiale: acqua e cibo restano sopra e scivolano via.</p>
           </div>
-          <figcaption><b>Fig. I.2</b>Il principio, disegnato a mano in codice. Non sono dati del progetto.</figcaption>
+          <figcaption><b>Fig. I.2</b>Come funziona una superficie antiaderente, in generale. Il cursore cambia anche la padella. Non sono dati del progetto.</figcaption>
         </figure>
         <figure class="fig span-7 crew">
           <div class="frame"><img src="images/elihome-colleagues-2.webp" alt="Sina Pourbahari con i colleghi su una terrazza di Milano, con il Duomo sullo sfondo" width="1100" height="1477" loading="lazy"><span class="geo">45.46° N · 9.19° E</span></div>
@@ -977,11 +1129,13 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: olio su una superficie antiaderente. Bagna più dell’acqua, quindi resta piatto invece di formare perle. Illustrazione.</span></p>
 </section>
 
 <section class="plate" id="plate-2" data-plate="II">
+  <div class="solution edge" aria-hidden="true"><div class="ink"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
-    <div class="plate-head"><span class="numeral" aria-hidden="true">II</span><div><span class="mono">Tavola II · Materiali per batterie · Politecnico di Milano · 2024–2026</span><h2 class="h-display">Litio<br>senza acido</h2></div></div>
+    <div class="plate-head"><span class="numeral" aria-hidden="true">II</span><div><span class="mono">Tavola II · Materiali per batterie · Politecnico di Milano · 2025–2026</span><h2 class="h-display">Litio senza<br>acidi forti</h2></div></div>
     <div class="plate-body">
       <aside class="datasheet">
         <h3>Scheda del campione</h3>
@@ -1041,6 +1195,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
 </section>
 
 <section class="plate" id="plate-3" data-plate="III">
+  <div class="ground edge" data-g="dendrite" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="plate-head"><span class="numeral" aria-hidden="true">III</span><div><span class="mono">Tavola III · Metalli e compositi · Università di Teheran · 2020–2023</span><h2 class="h-display">Magnesio, fino<br>alla rottura</h2></div></div>
     <div class="plate-body">
@@ -1077,17 +1232,18 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
           <figcaption><b>Fig. III.4</b>Con il team di ricerca, 2023.</figcaption>
         </figure>
         <figure class="tensile span-12" id="tensile">
-          <canvas id="tcv" width="680" height="360" aria-label="Schema interattivo di una prova di trazione: il provino si allunga, subisce strizione e si rompe mentre si traccia la curva sforzo-deformazione"></canvas>
+          <div class="t-read"><div><span>Sforzo</span><b><i id="tr-s" style="font-style:normal">0</i><small>MPa</small></b></div><div><span>Deformazione</span><b><i id="tr-e" style="font-style:normal">0,00</i><small>%</small></b></div><div><span>Massimo</span><b><i id="tr-m" style="font-style:normal">0</i><small>MPa</small></b></div></div>
+          <canvas id="tcv" width="980" height="470" role="img" aria-label="Prova di trazione interattiva di una lega di magnesio da fusione: il provino tondo si allunga in modo uniforme e si rompe allo sforzo massimo senza strizione, mentre una lente mostra i grani e si traccia la curva sforzo-deformazione"></canvas>
           <div class="tensile-ctrl">
             <div class="seg" role="group" aria-label="Materiale">
-              <button type="button" class="mode" data-m="0" aria-pressed="true" style="--sw:var(--metals)"><i></i>Lega di Mg</button>
-              <button type="button" class="mode" data-m="1" aria-pressed="false" style="--sw:var(--lab)"><i></i>Mg + particelle ceramiche</button>
+              <button type="button" class="mode" data-m="0" aria-pressed="true" style="--sw:var(--metals)"><i></i>AZ91D</button>
+              <button type="button" class="mode" data-m="1" aria-pressed="false" style="--sw:var(--lab)"><i></i>AZ91D + 10% SiC</button>
             </div>
             <label class="slide" for="tstrain"><span>Tira</span><input type="range" id="tstrain" min="0" max="1000" value="0"></label>
             <button class="btn primary" type="button" id="trun">Avvia la prova</button>
           </div>
           <p class="tstage" id="tstage" aria-live="polite"><b>Elastico</b> Il provino si allunga e tornerebbe indietro se scaricato.</p>
-          <figcaption><b>Fig. III.5</b>Schema interattivo. Le curve mostrano l’andamento tipico delle leghe rinforzate con particelle, non i miei dati misurati.</figcaption>
+          <figcaption><b>Fig. III.5</b><span>Rigidezza, snervamento, resistenza e allungamento sono le medie di quattro prove pubblicate per materiale (<a href="https://iopscience.iop.org/article/10.1088/1742-6596/3182/1/012009/pdf" target="_blank" rel="noopener">Tian et al., 2026</a>, AZ91D tissoformata, 10% SiC in peso). La linea tra quei punti è interpolata. Non c’è strizione perché l’AZ91 da fusione si rompe prima di formarla (<a href="https://digitalcommons.unf.edu/cgi/viewcontent.cgi?article=1669&context=etd" target="_blank" rel="noopener">Unal, incrudimento dell’AZ91 da fusione</a>). Provino e grani sono schematici e l’allungamento è disegnato ingrandito. Non sono miei dati misurati.</span></figcaption>
         </figure>
         <figure class="quote span-12">
           <blockquote><p>During these years, I found him an intelligent, creative, and persistent student with a social and nice personality, which makes him a perfect choice for team works. … He demonstrated creativity and strong fundamental background in various aspects of materials science.</p></blockquote>
@@ -1096,9 +1252,19 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: magnesio che solidifica. I cristalli crescono con <a href="https://www.nature.com/articles/s41598-017-12814-5" target="_blank" rel="noopener">sei bracci nel piano basale</a>, calcolati dal vivo con un modello phase-field. Qualitativo, non calibrato su una lega.</span></p>
 </section>
 
+<aside class="cta-band" id="cta-1" aria-label="Parliamo del tuo materiale">
+  <div class="ground edge" aria-hidden="true"></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div class="wrap cta-in">
+    <div><span class="mono">Causa trovata dopo 3 mesi di blocco · oltre 200 prove meccaniche</span><p>Un materiale continua a cedere e nessuno sa perché? Troviamo la causa.</p></div>
+    <div class="cta-btns"><a class="btn dark" href="mailto:sinapourbahari19@gmail.com?subject=Un%20problema%20di%20materiali">Scrivimi</a><a class="btn light" href="Sina_Pourbahari_CV.pdf" target="_blank" rel="noopener">CV (EN)</a><a class="btn light" href="Sina_Pourbahari_CV_IT.pdf" target="_blank" rel="noopener">CV (IT)</a></div>
+  </div>
+</aside>
+
 <section class="plate" id="plate-4" data-plate="IV">
+  <div class="ground edge" data-g="gyroid" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="plate-head"><span class="numeral" aria-hidden="true">IV</span><div><span class="mono">Tavola IV · Laboratorio e prototipazione · 2019–2026</span><h2 class="h-display">Laboratorio e<br>prototipazione</h2></div></div>
     <div class="plate-body">
@@ -1120,9 +1286,9 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
           <button type="button" class="thumb" data-full="images/fdm-printer.webp" data-cap="Stampante FDM usata per prototipi e attrezzature di laboratorio"><span class="ph"><img src="images/fdm-printer.webp" alt="Stampante 3D FDM chiusa su una scrivania" width="900" height="1200" loading="lazy"></span><span class="tc"><b>Fig. IV.4</b>La stampante</span></button>
         </div>
         <figure class="fig printer" id="printer">
-          <div class="frame pr-frame"><canvas id="pr-cv" width="640" height="420" aria-label="Stampante 3D animata: un ugello costruisce un cavallo degli scacchi strato dopo strato"></canvas></div>
-          <div class="pr-ctl"><button type="button" class="btn" id="pr-play">Pausa</button><label class="slide"><span>Strato</span><input type="range" id="pr-layer" min="0" max="59" value="0" aria-label="Scorri gli strati"></label></div>
-          <figcaption><b>Fig. IV.5</b>Stampa di un cavallo degli scacchi, strato dopo strato: pareti, riempimento e strato superiore, come li pianifica uno slicer. Trascina per scorrere. Illustrazione.</figcaption>
+          <div class="frame pr-frame"><canvas id="pr-cv" width="960" height="720" aria-label="Stampante 3D animata: un ugello costruisce una figura di Atlante che regge il globo, strato dopo strato"></canvas></div>
+          <div class="pr-ctl"><button type="button" class="btn" id="pr-play">Pausa</button><label class="slide"><span>Strato</span><input type="range" id="pr-layer" min="0" max="232" value="0" aria-label="Scorri gli strati"></label></div>
+          <figcaption><b>Fig. IV.5</b>Stampa di Atlante, strato dopo strato: pareti, poi riempimento, come li pianifica uno slicer. Trascina per scorrere. Illustrazione, supporti non disegnati.</figcaption>
         </figure>
         <figure class="fig pump">
           <div class="frame"><img src="images/vacuum-pump-service.webp" alt="Due becher su un banco di laboratorio con parti di pompe per vuoto durante la manutenzione, uno in liquido scuro e uno in liquido verde" width="1280" height="720" loading="lazy" style="object-position:50% 60%"></div>
@@ -1131,9 +1297,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: un giroide, il riempimento che lo slicer deposita uno strato alla volta.</span></p>
 </section>
 
 <section class="interlude" data-plate="IV" aria-label="Intermezzo: laboratorio FluoriTech">
+  <div class="ground edge" data-g="gas" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap il-grid">
     <div class="il-text">
       <span class="mono">Intermezzo · laboratorio FluoriTech · Politecnico di Milano</span>
@@ -1147,9 +1315,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       <span class="il-el" aria-hidden="true"><b>F</b><small>9</small><i>18.998</i></span>
     </figure>
   </div>
+  <p class="wrap g-note"><span>Dietro questa pagina: il fluoro è un gas giallo pallido. Illustrazione.</span></p>
 </section>
 
 <section class="plate" id="leadership" data-plate="V">
+  <div class="ground edge" data-g="raft" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="plate-head"><span class="numeral" aria-hidden="true">V</span><div><span class="mono">Tavola V · Leadership e team building · Elihome LLC, Milano · 2026</span><h2 class="h-display">Costruire<br>il team</h2></div></div>
     <div class="plate-body">
@@ -1203,9 +1373,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: il disordine che si assesta in un reticolo, un grano alla volta.</span></p>
 </section>
 
 <aside class="cta-band" aria-label="Contattami">
+  <div class="ground edge" aria-hidden="true"></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap cta-in">
     <div><span class="mono">Ingegnere dei materiali · technical project lead</span><p>Cerchi un ingegnere che sappia anche costruire e guidare il team?</p></div>
     <div class="cta-btns"><a class="btn dark" href="mailto:sinapourbahari19@gmail.com?subject=Ciao%20Sina">Scrivimi</a><a class="btn light" href="Sina_Pourbahari_CV.pdf" target="_blank" rel="noopener">CV (EN)</a><a class="btn light" href="Sina_Pourbahari_CV_IT.pdf" target="_blank" rel="noopener">CV (IT)</a></div>
@@ -1213,6 +1385,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
 </aside>
 
 <section class="plate" id="ai-map" data-plate="VI">
+  <div class="ground edge" data-g="map" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="plate-head"><span class="numeral" aria-hidden="true">VI</span><div><span class="mono">Tavola VI · Ricerca sull’IA · Elihome LLC, Milano · 2026</span><h2 class="h-display">Mappare<br>l’ecosistema IA</h2></div></div>
     <div class="plate-body">
@@ -1251,9 +1424,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: curve di livello di un terreno inventato. Nessun dato di progetto.</span></p>
 </section>
 
 <section class="sec" id="history" data-plate="VII">
+  <div class="ground edge" data-g="temper" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="plate-head"><span class="numeral" aria-hidden="true">VII</span><div><span class="mono">Storia di lavorazione · 2019–2027 · misurata</span><h2 class="h-display">Storia di<br>lavorazione</h2></div></div>
     <div class="caliper" id="caliper">
@@ -1271,11 +1446,13 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: colori di rinvenimento sull’acciaio. Lo spessore dell’ossido decide il colore.</span></p>
 </section>
 
 <section class="sec" id="elements" data-plate="VIII">
+  <div class="ground edge" data-g="spectrum" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
-    <div class="plate-head"><span class="numeral" aria-hidden="true">VIII</span><div><span class="mono">Indice degli elementi · tocca una casella scura</span><h2 class="h-display">Indice degli<br>elementi</h2></div></div>
+    <div class="plate-head"><span class="numeral" aria-hidden="true">VIII</span><div><span class="mono">Indice degli elementi · tocca una casella chiara</span><h2 class="h-display">Indice degli<br>elementi</h2></div></div>
     <div class="pt-filter" role="group" aria-label="Filtra gli elementi per ambito">
       <button type="button" class="pf" data-g="all" aria-pressed="true">Tutti <b>13</b></button>
       <button type="button" class="pf" data-g="bat" aria-pressed="false">Materiali per batterie <b>5</b></button>
@@ -1296,9 +1473,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       </div>
     </div>
   </div>
+  <p class="wrap g-note"><span>Dietro questa tavola: le righe di emissione intense dell’elemento scelto, da 380 a 700 nm. Dati: <a href="https://www.nist.gov/pml/handbook-basic-atomic-spectroscopic-data" target="_blank" rel="noopener">NIST</a>.</span></p>
 </section>
 
 <section class="sec" id="appendix">
+  <div class="ground edge" data-g="rings" aria-hidden="true"><div class="g-in"><canvas></canvas></div></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap">
     <div class="label" style="margin-bottom:28px"><span>Appendice</span><span>Competenze e formazione</span></div>
     <figure class="xrd" id="xrd">
@@ -1319,9 +1498,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       <figcaption><b>Prof. A.M. Hadian</b><span>Direttore del Ceramic Group, School of Metallurgy and Materials Engineering, Università di Teheran · dalla sua lettera di raccomandazione, 2023 (originale in inglese)</span></figcaption>
     </figure>
   </div>
+  <p class="wrap g-note"><span>Dietro questa pagina: anelli di Debye di un cristallo cubico a facce centrate. Schema.</span></p>
 </section>
 
 <section class="contact" id="contact">
+  <div class="ground edge" aria-hidden="true"></div><svg class="edge-line" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="wrap" style="padding-top:clamp(56px, 8vw, 110px)">
     <div class="label"><span>Contatti</span><span>Disponibile da febbraio 2027</span></div>
     <div class="ct-split">
@@ -1343,25 +1524,6 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
         <li><span>Interessato a</span><span>Ruoli in materiali, metallurgia e technical project lead in tutta Europa</span></li>
       </ul>
     </div>
-    </div>
-    <div class="hang-tag" data-drop="64">
-      <div class="pz-pend">
-        <div class="pz-strap" aria-hidden="true"><span>SP-2027 · SP-2027 · SP-2027 · SP-2027 · SP-2027 · SP-2027 · </span></div>
-        <div class="pz-card">
-          <i class="pz-clip" aria-hidden="true"></i>
-          <div class="pz-sleeve">
-            <div class="pz-id">
-              <p class="pz-h"><b>Pass</b><small>Nº SP-2027</small></p>
-              <img src="images/portrait-sina.webp" alt="Sina Pourbahari" width="600" height="750" loading="lazy">
-              <dl>
-                <div><dt>Inizio</dt><dd>feb 2027</dd></div>
-                <div><dt>Sede</dt><dd>Milano, Italia</dd></div>
-                <div><dt>Permesso</dt><dd>Italia</dd></div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
     </div>
     <div class="colophon"><span>© 2026 Sina Pourbahari</span><span>Composto in Big Shoulders, Instrument Serif e IBM Plex Mono</span><span>sinapourbahari19.github.io</span></div>
@@ -1409,7 +1571,8 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     spec.style.setProperty('--name','100px');
     var spans=nameEl.querySelectorAll('span'), max=0;
     spans.forEach(function(s){ s.style.display='inline-block'; max=Math.max(max,s.getBoundingClientRect().width); s.style.display=''; });
-    if(max>0) spec.style.setProperty('--name',(100*w/max*0.995).toFixed(2)+'px');
+    if(max>0){ var fs=100*w/max*0.995; if(window.innerWidth>=760) fs=Math.min(fs,Math.max(130,(Math.min(window.innerHeight,1000)-420)/1.62)); spec.style.setProperty('--name',fs.toFixed(2)+'px');
+      }
   }
   var talk=document.querySelector('.talk');
   function fitTalk(){ var w=talk.clientWidth; if(!w) return; talk.style.setProperty('--talk','100px'); talk.style.display='inline-block'; var tw=talk.getBoundingClientRect().width; talk.style.display=''; if(tw>0) talk.style.setProperty('--talk',(100*w/tw*0.99).toFixed(2)+'px'); }
@@ -1417,10 +1580,11 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
   var cv=document.getElementById('etch'), ctx=cv.getContext('2d');
   var TINT=['#e9cf86','#d39a3c','#a35f2a','#7b3d97','#3a4fae','#5c95d8','#2f7f8a','#b4486e','#c46a2b'];
   function clip(poly,a,b,c){ var out=[]; for(var i=0;i<poly.length;i++){ var P=poly[i],Q=poly[(i+1)%poly.length]; var fp=a*P[0]+b*P[1]-c, fq=a*Q[0]+b*Q[1]-c; if(fp<=0) out.push(P); if((fp<0&&fq>0)||(fp>0&&fq<0)){ var t=fp/(fp-fq); out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t]); } } return out; }
-  function drawEtch(){
+  var etImg=document.createElement('canvas'), SEEDS=[], ESEED=20270201, busy=false, lastP=null, etDirty=false;
+  function drawEtch(){ var ctx=etImg.getContext('2d');
     var W=spec.clientWidth, H=spec.clientHeight, dpr=Math.min(window.devicePixelRatio||1,2);
-    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
-    var R=rand(20270201), n=Math.round(W*H/2100), pts=[], guard=0, minD=Math.sqrt(W*H/n)*0.62;
+    cv.width=etImg.width=Math.round(W*dpr); cv.height=etImg.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    var R=rand(ESEED), n=Math.round(W*H/2100), pts=[], guard=0, minD=Math.sqrt(W*H/n)*0.62;
     while(pts.length<n && guard<n*40){ guard++; var p=[R()*W,R()*H]; var ok=true; for(var q=0;q<pts.length;q++){ var dx=pts[q][0]-p[0], dy=pts[q][1]-p[1]; if(dx*dx+dy*dy<minD*minD){ok=false;break;} } if(ok) pts.push(p); }
     ctx.fillStyle='#0d0f12'; ctx.fillRect(0,0,W,H);
     ctx.lineJoin='round'; ctx.lineWidth=1.8; ctx.strokeStyle='#0d0f12';
@@ -1434,36 +1598,88 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       ctx.beginPath(); ctx.moveTo(poly[0][0],poly[0][1]); for(var k=1;k<poly.length;k++) ctx.lineTo(poly[k][0],poly[k][1]); ctx.closePath();
       var col=TINT[Math.floor(R()*TINT.length)]; var g=ctx.createLinearGradient(pi[0]-40,pi[1]-40,pi[0]+40,pi[1]+40); g.addColorStop(0,col); g.addColorStop(1,shade(col,-18)); ctx.fillStyle=g; ctx.fill(); ctx.stroke(); }
     ctx.globalAlpha=.08; for(var s=0;s<W*H/90;s++){ ctx.fillStyle=R()>.5?'#fff':'#000'; ctx.fillRect(R()*W,R()*H,1,1); } ctx.globalAlpha=1;
+    SEEDS=pts; etDirty=true; if(!busy) showEtch();
+    if(!document.documentElement.style.getPropertyValue('--grain')){ var g=document.createElement('canvas'), gw=Math.min(560,W); g.width=560; g.height=Math.round(560*Math.min(H,320)/gw); g.getContext('2d').drawImage(etImg,0,0,gw*dpr,Math.min(H,320)*dpr,0,0,g.width,g.height); document.documentElement.style.setProperty('--grain','url('+g.toDataURL('image/jpeg',.8)+')'); }
+  }
+  function t0home(){ t0=performance.now(); }
+  function showEtch(){ etDirty=false; var c=cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.globalCompositeOperation='source-over'; c.drawImage(etImg,0,0); }
+
+  /* the melt solidifies: nuclei appear, grains grow until they meet, then the lens closes on the result */
+  function solidify(ox,oy,opening){
+    if(busy||reduce) return; busy=true; if(!opening){ ESEED=(ESEED*31+17)%99991; drawEtch(); }
+    var W=spec.clientWidth, H=spec.clientHeight, d=cv.width/W, far=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy)), open=opening?0:420, grow=open+(opening?1000:1150), hold=grow+(opening?250:260), end=hold+(opening?700:820), v=opening?1.75:1, t=0, prev=0, set=null, born;
+    var c=cv.getContext('2d');
+    /* own clock: a stalled frame moves it by 40 ms at most, so a slow start cannot swallow the opening. It waits for the page to load */
+    function go(now){ if(opening&&opening.ready&&t<200&&window.scrollY>=200){ lens.big=0; busy=false; showEtch(); apply(); kick(); opening.again(); return; }   /* the browser went back to a lower place: keep it for later */
+      if(prev&&(!opening||opening.ready)) t+=Math.min(40,now-prev); prev=now;
+      if(set!==SEEDS){ set=SEEDS; W=spec.clientWidth; H=spec.clientHeight; d=cv.width/W; born=SEEDS.map(function(p,i){ return Math.hypot(p[0]-ox,p[1]-oy)/far*620+(i*7919%97)*1.6; }); }
+      var g=Math.max(0,t-(opening?220:open*.55))*v;
+      if(t<hold){
+        c.setTransform(d,0,0,d,0,0); var m=c.createRadialGradient(ox,oy,0,ox,oy,far), pulse=.5+.5*Math.sin(t*.006);
+        m.addColorStop(0,'#fff3c9'); m.addColorStop(.16+.05*pulse,'#ffc04d'); m.addColorStop(.5,'#ff6a1a'); m.addColorStop(1,'#a81f05'); c.fillStyle=m; c.fillRect(0,0,W,H);
+        c.save(); c.beginPath(); var any=false; for(var i=0;i<SEEDS.length;i++){ var r=(g-born[i])*.17; if(r>0){ any=true; r=Math.min(r,90); c.moveTo(SEEDS[i][0]+r,SEEDS[i][1]); c.arc(SEEDS[i][0],SEEDS[i][1],r,0,6.2832); } }
+        if(any){ c.clip(); c.setTransform(1,0,0,1,0,0); c.drawImage(etImg,0,0); } c.restore();
+      } else if(!go.done||etDirty){ go.done=true; showEtch(); }
+      var q; if(t<open){ q=t/open; lens.big=far*1.1*q*q; } else if(t<hold) lens.big=far*1.1; else { q=Math.min(1,(t-hold)/(end-hold)); lens.big=far*1.1*Math.pow(1-q,3); }
+      if(t<hold){ lens.x=lens.tx=ox; lens.y=lens.ty=oy; }
+      apply(); if(t<end) requestAnimationFrame(go); else { lens.big=0; busy=false; if(lastP&&user){ lens.tx=lastP[0]; lens.ty=lastP[1]; } lastP=null; if(!user) t0home(); apply(); kick(); } }
+    if(opening) lens.big=far*1.1;
+    apply(); requestAnimationFrame(go);
   }
   function shade(h,amt){ var n=parseInt(h.slice(1),16), r=Math.max(0,Math.min(255,(n>>16)+amt)), g=Math.max(0,Math.min(255,(n>>8&255)+amt)), b=Math.max(0,Math.min(255,(n&255)+amt)); return 'rgb('+r+','+g+','+b+')'; }
 
-  var lens={x:0,y:0,tx:0,ty:0,r:120}, user=false, t0=performance.now(), coord=document.getElementById('coord'), raf=0, inView=true;
+  var lens={x:0,y:0,tx:0,ty:0,r:120,big:0}, user=false, t0=performance.now(), coord=document.getElementById('coord'), raf=0, inView=true;
   function radius(){ var w=spec.clientWidth; return Math.round(Math.max(80,Math.min(150,w*0.11))); }
-  var homeXY=[0,0];
-  function measureHome(){ var nb=nameEl.getBoundingClientRect(), sb=spec.getBoundingClientRect(); homeXY=[nb.left-sb.left+nb.width*0.30, nb.top-sb.top+nb.height*0.72]; }
+  var homeXY=[0,0], homeAmp=40;
+  function measureHome(){ var nb=nameEl.getBoundingClientRect(), sb=spec.getBoundingClientRect(); homeXY=[nb.left-sb.left+nb.width*0.30, nb.top-sb.top+nb.height*0.6]; homeAmp=nb.height*(spec.clientWidth<760?.12:.2); }
   function home(){ return homeXY; }
   var lensEl=spec.querySelector('.lens'), cfr=0;
-  function apply(){ etched.style.clipPath='circle('+lens.r+'px at '+lens.x.toFixed(1)+'px '+lens.y.toFixed(1)+'px)'; if(lensEl){ lensEl.style.width=lensEl.style.height=(lens.r*2)+'px'; lensEl.style.transform='translate3d('+(lens.x-lens.r).toFixed(1)+'px,'+(lens.y-lens.r).toFixed(1)+'px,0)'; }
+  function apply(){ var lr=lens.r+lens.big; etched.style.clipPath='circle('+lr.toFixed(1)+'px at '+lens.x.toFixed(1)+'px '+lens.y.toFixed(1)+'px)'; if(lensEl){ lensEl.style.width=lensEl.style.height=(lr*2).toFixed(1)+'px'; lensEl.style.transform='translate3d('+(lens.x-lr).toFixed(1)+'px,'+(lens.y-lr).toFixed(1)+'px,0)'; }
     if((cfr++)%6) return; coord.textContent='x '+(lens.x/spec.clientWidth*12).toFixed(2)+'  y '+(lens.y/spec.clientHeight*8).toFixed(2)+' mm'; }
   function frame(now){ raf=0;
-    if(!user && !reduce){ var t=(now-t0)/1000, h=home(); lens.tx=h[0]+Math.sin(t*0.35)*spec.clientWidth*0.26; lens.ty=h[1]+Math.sin(t*0.53)*spec.clientHeight*0.16; }
+    if(!user && !reduce && !busy){ var t=(now-t0)/1000, h=home(); lens.tx=h[0]+Math.sin(t*0.35)*spec.clientWidth*0.26; lens.ty=h[1]+Math.sin(t*0.53)*homeAmp; }
     lens.x+=(lens.tx-lens.x)*0.14; lens.y+=(lens.ty-lens.y)*0.14; apply();
     if(inView && (!reduce || Math.abs(lens.tx-lens.x)+Math.abs(lens.ty-lens.y)>0.5)) raf=requestAnimationFrame(frame); }
   function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
   function setup(){ fitName(); fitTalk(); measureHome(); lens.r=radius(); var h=home(); if(!user){ lens.x=lens.tx=h[0]; lens.y=lens.ty=h[1]; } apply(); drawEtch(); }
-  spec.addEventListener('pointermove',function(e){ var b=spec.getBoundingClientRect(); user=true; lens.tx=e.clientX-b.left; lens.ty=e.clientY-b.top; kick(); });
+  spec.addEventListener('pointermove',function(e){ if(!e.movementX&&!e.movementY&&e.pointerType==='mouse') return; var b=spec.getBoundingClientRect(); user=true; if(busy){ lastP=[e.clientX-b.left,e.clientY-b.top]; return; } lens.tx=e.clientX-b.left; lens.ty=e.clientY-b.top; kick(); });
   spec.addEventListener('pointerleave',function(){ if(!reduce){ user=false; t0=performance.now(); kick(); } });
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ inView=es[0].isIntersecting; if(inView) kick(); }).observe(spec); }
-  var rt, lastW=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth===lastW) return; lastW=window.innerWidth; clearTimeout(rt); rt=setTimeout(setup,150); });
+  var rt, lastW=window.innerWidth; window.addEventListener('resize',function(){ if(window.innerWidth===lastW&&(window.innerWidth<760||busy)) return; lastW=window.innerWidth; clearTimeout(rt); rt=setTimeout(setup,150); });
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(setup); }
   setup(); kick();
+  spec.addEventListener('click',function(e){ if(e.target.closest('a,button,.hang-tag')) return; var b=spec.getBoundingClientRect(); solidify(e.clientX-b.left,e.clientY-b.top); });
+  /* the opening plays once per visit to the page: at once at the top, otherwise the first time the reader gets there */
+  if(!reduce){ var op={ready:false}, opened=false;
+    var opening=function(){ if(opened||busy||window.scrollY>=200) return; opened=true; removeEventListener('scroll',opening); var hb=home(); lens.x=lens.tx=hb[0]; lens.y=lens.ty=hb[1]; solidify(hb[0],hb[1],op); };
+    var ready=function(){ op.ready=true; }; if(document.readyState==='complete') ready(); else addEventListener('load',function(){ requestAnimationFrame(ready); }); setTimeout(ready,700);
+    op.again=function(){ opened=false; addEventListener('scroll',opening,{passive:true}); }; op.again(); if(!location.hash||location.hash==='#top') opening(); }
+
+  /* bar: where you are in the atlas */
+  (function(){
+    var bar=document.querySelector('.topbar'), now=bar.querySelector('.tb-now'), prog=bar.querySelector('.tb-prog'), marks=[].slice.call(document.querySelectorAll('.plate, #history, #elements, #appendix, #contact, #contents')), cur=null, q=0;
+    function upd(){ q=0; var y=window.scrollY, max=document.documentElement.scrollHeight-innerHeight; bar.classList.toggle('solid',y>spec.offsetHeight-70); prog.style.setProperty('--p',(max>0?y/max:0).toFixed(4));
+      var hit=null; marks.forEach(function(s){ if(s.getBoundingClientRect().top<innerHeight*.45) hit=s; }); if(hit===cur) return; cur=hit;
+      var h=hit&&(hit.querySelector('h2')||hit.querySelector('.label span')), n=hit&&hit.querySelector('.numeral'); now.firstChild.textContent=n?n.textContent:''; now.lastChild.textContent=h?h.innerHTML.replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim():''; }
+    addEventListener('scroll',function(){ if(!q) q=requestAnimationFrame(upd); },{passive:true}); addEventListener('resize',upd); upd();
+  })();
+
+  /* entrances: figures rise, headings arrive etched and get polished */
+  if(!reduce&&'IntersectionObserver' in window){ document.documentElement.classList.add('js-rv');
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; io.unobserve(e.target); var el=e.target;
+      el.classList.add('in'); }); },{threshold:.12});
+    /* a title waits until it is well inside the window before its polish starts */
+    var ioT=new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; ioT.unobserve(e.target); e.target.classList.add('go'); setTimeout(function(){ e.target.classList.remove('etch-in','go'); },1750); }); },{threshold:.6,rootMargin:'0px 0px -14% 0px'});
+    document.querySelectorAll('.plate-head,.figs>*,.strip>*,.method>li,.appendix>div').forEach(function(el){ el.classList.add('rv'); var i=[].indexOf.call(el.parentNode.children,el); el.style.setProperty('--rd',Math.min(i%4,3)*80+'ms'); io.observe(el); });
+    document.querySelectorAll('.plate-head h2,.about h2').forEach(function(h){ h.classList.add('etch-in'); ioT.observe(h); });
+  }
 
   /* ---------- hanging passes: they hang on a lanyard and swing ---------- */
   (function(){
     [].forEach.call(document.querySelectorAll('.hang-tag'),function(box){
       var sec=box.closest('section'), pend=box.querySelector('.pz-pend'), card=box.querySelector('.pz-card'), L=300;
-      function measure(){ var own=window.innerWidth<900, b=box.getBoundingClientRect(), a=own?b:sec.getBoundingClientRect(), off=b.top-a.top, drop=own?120:(+box.dataset.drop||40);
-        pend.style.setProperty('--off',off.toFixed(1)+'px'); pend.style.setProperty('--drop',drop+'px'); L=off+drop; }
+      function measure(){ var slot=innerWidth<760&&sec.querySelector('.surface .puck-slot'), own=false, b=box.getBoundingClientRect(), a=own?b:sec.getBoundingClientRect(), off=b.top-a.top, drop=+box.dataset.drop||40; if(slot){ slot.style.height=(card.offsetHeight+18)+'px'; drop=slot.getBoundingClientRect().top-a.top; }
+        pend.style.setProperty('--off',off.toFixed(1)+'px'); pend.style.setProperty('--drop',drop+'px'); L=off+drop+card.offsetHeight*.5; }
       measure(); var rt=0; window.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(measure,150); });
       if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
       if(reduce) return;
@@ -1479,10 +1695,10 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       function kick(){ if(!raf&&vis){ last=0; raf=requestAnimationFrame(step); } }
       sec.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse'||drag) return; var now=performance.now();
         if(lastX!==null&&now-lastT<80){ var cb=card.getBoundingClientRect(), d=Math.hypot(e.clientX-(cb.left+cb.width/2),e.clientY-(cb.top+cb.height/2));
-          if(d<cb.width*1.1) w+=Math.max(-.6,Math.min(.6,(e.clientX-lastX)/(now-lastT)*.05)); }
+          if(d<cb.width*1.1) w-=Math.max(-.6,Math.min(.6,(e.clientX-lastX)/(now-lastT)*.05)); }
         lastX=e.clientX; lastT=now; });
       card.addEventListener('pointerdown',function(e){ var pb=pend.getBoundingClientRect(); drag={px:pb.left+pb.width/2, py:pb.top, th:th}; try{ card.setPointerCapture(e.pointerId); }catch(_){} });
-      card.addEventListener('pointermove',function(e){ if(!drag) return; var a=Math.atan2(e.clientX-drag.px, Math.max(40,e.clientY-drag.py)); drag.th=Math.max(-.45,Math.min(.45,a*.9)); });
+      card.addEventListener('pointermove',function(e){ if(!drag) return; var a=-Math.atan2(e.clientX-drag.px, Math.max(40,e.clientY-drag.py)); drag.th=Math.max(-.45,Math.min(.45,a*.9)); });
       function up(){ if(!drag) return; drag=null; w=Math.max(-2,Math.min(2,w)); }
       card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up);
       var sy=window.scrollY; window.addEventListener('scroll',function(){ var d=window.scrollY-sy; sy=window.scrollY; if(vis) w+=Math.max(-.08,Math.min(.08,d*.0009)); },{passive:true});
@@ -1502,7 +1718,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     var A=2019, B=2027.25, span=B-A;
     function f(y,m){ return y+(m-1)/12; }
     var R=[
-      {r:'Innovation Project Lead',sh:'Elihome',o:'Elihome LLC · Milano',c:'mi',a:f(2026,8),b:f(2027,2),w:'ago 2026 – gen 2027',logo:'images/logos/elihome.png',
+      {r:'Innovation Project Lead',sh:'Elihome',o:'Elihome LLC · Milano',c:'mi',a:f(2026,8),b:Math.max(f(2026,9),Math.min(f(2027,2),new Date().getFullYear()+new Date().getMonth()/12+new Date().getDate()/365)),w:'ago 2026 – oggi',logo:'images/logos/elihome.png',
        p:['Ho costruito un team multidisciplinare di 7 persone (AI engineering, data science, business analysis) da candidati di 8 paesi europei: 30 colloqui e partecipazione alle decisioni finali di assunzione.','Pianifico e gestisco un progetto di innovazione sull’IA dall’inizio alla fine: una mappa dell’ecosistema dell’IA e uno studio di 600 pagine sull’IA.','Ho individuato la causa radice di un problema del rivestimento che bloccava il progetto da 3 mesi; le prove in stabilimento l’hanno confermata.']},
       {r:'Ricercatore magistrale',sh:'FluoriTech',o:'FluoriTech Lab · Politecnico di Milano',c:'mi',a:f(2025,3),b:f(2026,9),w:'mar 2025 – ago 2026',logo:'images/logos/politecnico-di-milano.png',
        p:['~63% di Li e ~50% di Co recuperati da materiale industriale reale di batterie a temperatura ambiente, senza acidi minerali forti.','Ho co-progettato una linea del vuoto e una stazione per il fluoro gassoso; 3 cicli di riparazione delle pompe.','Visite a impianti industriali di produzione di fluoro e di riciclo di batterie.']},
@@ -1530,7 +1746,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     function pick(i){ if(i===cur) return; cur=i; var d=R[i];
       root.style.setProperty('--s',pc(d.a)); root.style.setProperty('--e',pc(d.b)); root.style.setProperty('--c','var('+(d.c==='mi'?'--orange':'--ink')+')');
       var m=months(d); spec.textContent=d.sh; dim.textContent=(m<12?m+' mesi':(Math.floor(m/12)+' a '+(m%12?m%12+' m':'')).trim());
-      tween(m/12);
+      cal.classList.toggle('end',d.b>2026.5); tween(m/12);
       btns.forEach(function(b,k){ b.setAttribute('aria-pressed',k===i?'true':'false'); }); }
     btns.forEach(function(b,i){ b.addEventListener('click',function(){ pick(i); }); });
     /* jaws start closed at 2019, then open on the latest role when the caliper comes into view */
@@ -1567,84 +1783,6 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
         if(c<txt.length){ tm=setTimeout(type,24); }
         else { bar.style.transition='width 2.6s linear'; bar.style.width=((k+1)/lines.length*100)+'%'; tm=setTimeout(function(){ line.classList.add('out'); tm=setTimeout(function(){ show(k+1); },380); },2700); } })(); }
     new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!vis){ vis=true; clearTimeout(tm); show(0); } else if(!v){ vis=false; clearTimeout(tm); } },{threshold:.2}).observe(box);
-  })();
-  /* ---------- Plate IV: the printer builds a chess knight ---------- */
-  (function(){
-    var cv=document.getElementById('pr-cv'); if(!cv) return;
-    var ctx=cv.getContext('2d'), W=cv.width, H=cv.height, playB=document.getElementById('pr-play'), sl=document.getElementById('pr-layer');
-    var S=1.5, CX=320, BY=326, LH=2, G=4, T=2, ZMAX=118, N=ZMAX/LH;
-    function P(x,y,z){ return [CX+(x-y)*.866*S, BY-(x+y)*.5*S-z*S]; }
-    /* the knight: a turned base, then a horse head profile extruded and turned three quarters to the viewer */
-    var PROF=[[26,26],[30,42],[31,58],[28,74],[22,88],[14,100],[10,108],[9,118],[2,111],[-4,106],[-14,100],[-24,92],[-34,82],[-42,74],[-46,66],[-42,60],[-32,60],[-20,62],[-12,56],[-16,46],[-24,36],[-26,26]];
-    var an=-20*Math.PI/180, ca=Math.cos(an), sa=Math.sin(an);
-    function inPoly(u,z){ var c=false; for(var i=0,j=PROF.length-1;i<PROF.length;j=i++){ var a=PROF[i],b=PROF[j]; if(((a[1]>z)!==(b[1]>z))&&(u<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])) c=!c; } return c; }
-    function baseR(z){ return z<4?40:z<8?38:z<10?34:z<14?32:z<18?28:z<22?25:z<26?30:0; }
-    function inside(x,y,z){ if(z<0||z>=ZMAX) return false; var r=baseR(z); if(r) return x*x+y*y<=r*r;
-      var u=x*ca+y*sa, v=-x*sa+y*ca; if(!inPoly(u,z+1)) return false;
-      var w=z<70?15:15-(z-70)*.12; if(z>=104) w=6; if(u<-24) w-=(-24-u)*.2; return Math.abs(v)<=w; }
-    var layers=[];
-    for(var L=0;L<N;L++){ var z=L*LH, tiles=[];
-      for(var gx=0;gx<25;gx++) for(var gy=0;gy<25;gy++){ var x=-48+gx*G+2, y=-48+gy*G+2; if(!inside(x,y,z)) continue;
-        var wall=!inside(x-G,y,z)||!inside(x+G,y,z)||!inside(x,y-G,z)||!inside(x,y+G,z);
-        var skin=wall||!inside(x,y,z+LH)||!inside(x,y,z+2*LH)||!inside(x,y,z-LH);
-        var fill=!skin&&(gx%3===0||gy%3===0); if(!skin&&!fill) continue;
-        var eye=Math.abs((x*ca+y*sa)+16)<3.5&&Math.abs(z-87)<3&&wall;
-        tiles.push({x:x,y:y,gx:gx,gy:gy,wall:wall,fill:fill,eye:eye}); }
-      var order=tiles.slice().sort(function(a,b){ return (b.x+b.y)-(a.x+a.y); });
-      var walls=tiles.filter(function(t){ return t.wall; }).sort(function(a,b){ return Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x); });
-      var rest=tiles.filter(function(t){ return !t.wall; }).sort(function(a,b){ return a.gy-b.gy||((a.gy%2)?b.gx-a.gx:a.gx-b.gx); });
-      layers.push({z:z,draw:order,path:walls.concat(rest)}); }
-    function col(L,t,hot){ if(hot) return ['#ffd2a6','#ff9a5a','#e8723a'];
-      var k=L/N, d=(L%2?.92:1)*(t.fill?.86:1), e=t.eye?.45:1;
-      function c(r,g,b){ return 'rgb('+Math.round(r*d*e)+','+Math.round(g*d*e)+','+Math.round(b*d*e)+')'; }
-      return [c(250,136+14*k,70+10*k), c(222,98+10*k,44), c(168,68+6*k,30)]; }
-    function tile(c,t,z,cs){ var x=t.x,y=t.y, a=P(x-T,y-T,z),b=P(x+T,y-T,z),cc=P(x+T,y+T,z),d=P(x-T,y+T,z), h=LH*S;
-      c.fillStyle=cs[2]; c.beginPath(); c.moveTo(d[0],d[1]); c.lineTo(a[0],a[1]); c.lineTo(a[0],a[1]+h); c.lineTo(d[0],d[1]+h); c.closePath(); c.fill();
-      c.fillStyle=cs[1]; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.lineTo(b[0],b[1]+h); c.lineTo(a[0],a[1]+h); c.closePath(); c.fill();
-      c.fillStyle=cs[0]; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.lineTo(cc[0],cc[1]); c.lineTo(d[0],d[1]); c.closePath(); c.fill(); }
-    var off=document.createElement('canvas'); off.width=W; off.height=H; var oc=off.getContext('2d'), cached=0;
-    function bed(c){ var R=52, a=P(-R,-R,0),b=P(R,-R,0),d=P(R,R,0),e=P(-R,R,0);
-      c.fillStyle='#2a2d31'; c.beginPath(); c.moveTo(e[0],e[1]); c.lineTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.lineTo(b[0],b[1]+10); c.lineTo(a[0],a[1]+10); c.lineTo(e[0],e[1]+10); c.closePath(); c.fill();
-      c.fillStyle='#4a4e55'; c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.lineTo(d[0],d[1]); c.lineTo(e[0],e[1]); c.closePath(); c.fill();
-      c.strokeStyle='rgba(255,255,255,.07)'; c.lineWidth=1; for(var u=-R;u<=R;u+=13){ var p1=P(u,-R,0),p2=P(u,R,0),q1=P(-R,u,0),q2=P(R,u,0); c.beginPath(); c.moveTo(p1[0],p1[1]); c.lineTo(p2[0],p2[1]); c.moveTo(q1[0],q1[1]); c.lineTo(q2[0],q2[1]); c.stroke(); } }
-    function addLayer(L){ layers[L].draw.forEach(function(t){ tile(oc,t,layers[L].z,col(L,t)); }); cached=L+1; }
-    function rebuild(upto){ oc.clearRect(0,0,W,H); bed(oc); cached=0; for(var L=0;L<upto;L++) addLayer(L); }
-    var playing=!reduce, vis=false, raf=0, last=0, lastD=0, pos=reduce?N:0, hold=0;
-    rebuild(0);
-    function draw(){
-      var L=Math.min(N,Math.floor(pos)), f=pos-Math.floor(pos);
-      if(cached>L) rebuild(L); while(cached<L) addLayer(cached);
-      ctx.fillStyle='#16181b'; ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle='#3a3d42'; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(78,BY+90); ctx.lineTo(78,30); ctx.moveTo(562,BY+90); ctx.lineTo(562,30); ctx.stroke();
-      ctx.drawImage(off,0,0);
-      var done=L>=N, nx, ny;
-      if(!done){ var ly=layers[L], n=ly.path.length, cnt=Math.floor(f*n), dn={};
-        for(var k=0;k<cnt;k++) dn[ly.path[k].gx+','+ly.path[k].gy]=1;
-        ly.draw.forEach(function(t){ if(dn[t.gx+','+t.gy]) tile(ctx,t,ly.z,col(L,t,true)); });
-        var cur=n?ly.path[Math.min(n-1,cnt)]:{x:0,y:0}, pp=P(cur.x,cur.y,ly.z+LH); nx=pp[0]; ny=pp[1]; }
-      else { nx=486; ny=170; }
-      var gy=ny-64; ctx.fillStyle='#4a4e55'; ctx.fillRect(78,gy-6,484,10);
-      ctx.fillStyle='#2b2e33'; ctx.fillRect(nx-26,gy-14,52,44); ctx.fillStyle='#ff4f1a'; ctx.fillRect(nx-26,gy+24,52,8);
-      ctx.fillStyle='#1d1f23'; ctx.beginPath(); ctx.arc(nx+14,gy+8,9,0,6.283); ctx.fill(); ctx.strokeStyle='#5a5e66'; ctx.lineWidth=1; var tt=performance.now()/90; for(var b=0;b<4;b++){ var ba=b*1.57+tt; ctx.beginPath(); ctx.moveTo(nx+14,gy+8); ctx.lineTo(nx+14+Math.cos(ba)*8,gy+8+Math.sin(ba)*8); ctx.stroke(); }
-      ctx.fillStyle='#c9a14a'; ctx.beginPath(); ctx.moveTo(nx-8,gy+32); ctx.lineTo(nx+8,gy+32); ctx.lineTo(nx+2,ny-2); ctx.lineTo(nx-2,ny-2); ctx.closePath(); ctx.fill();
-      if(!done&&playing){ var gl=ctx.createRadialGradient(nx,ny,0,nx,ny,14); gl.addColorStop(0,'rgba(255,210,140,.95)'); gl.addColorStop(1,'rgba(255,120,40,0)'); ctx.fillStyle=gl; ctx.beginPath(); ctx.arc(nx,ny,14,0,6.283); ctx.fill(); }
-      ctx.font='13px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign='left'; ctx.fillStyle='#9aa1a8';
-      ctx.fillText('STRATO '+String(Math.min(N,L+(done?0:1))).padStart(2,'0')+' / '+N+'  ·  0.2 mm',96,26);
-      ctx.fillStyle='#ff8f52'; ctx.fillText('UGELLO 210 °C  ·  PIANO 60 °C',96,46);
-      if(done){ ctx.fillStyle='#ece9e2'; ctx.textAlign='right'; ctx.fillText('STAMPA COMPLETATA',544,26); }
-      if(sl&&document.activeElement!==sl) sl.value=Math.floor(pos);
-    }
-    function loop(now){ raf=0; var dt=Math.min(64,now-(last||now)); last=now;
-      if(playing){ if(pos<N) pos=Math.min(N,pos+dt/240); else { hold+=dt; if(hold>2800){ hold=0; pos=0; } } }
-      if(now-lastD>30){ lastD=now; draw(); }
-      if(vis&&!reduce) raf=requestAnimationFrame(loop); }
-    function kick(){ if(!raf&&vis){ last=0; raf=requestAnimationFrame(loop); } }
-    playB.addEventListener('click',function(){ playing=!playing; if(playing&&pos>=N){ pos=0; hold=0; } playB.textContent=playing?'Pausa':'Avvia'; kick(); });
-    sl.addEventListener('input',function(){ playing=false; playB.textContent='Avvia'; pos=+sl.value; draw(); });
-    if(reduce){ playing=false; playB.textContent='Avvia'; }
-    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ var was=vis; vis=es[0].isIntersecting;
-        if(vis&&!was&&!reduce){ pos=0; hold=0; playing=true; playB.textContent='Pause'; } if(vis) kick(); else { cancelAnimationFrame(raf); raf=0; } },{threshold:.2}).observe(cv); } else { vis=true; kick(); }
-    draw();
   })();
 
   /* ---------- appendix: the toolkit as a diffraction pattern ---------- */
@@ -1716,7 +1854,7 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     function level(x,e){ var d=Math.abs(x-px), reach=Math.max(px-tl,tr-px)||1, k=(e-d/reach*SPREAD)/RISE; k=cl01(k); return 1-Math.pow(1-k,2); }
     function spark(x,y,big,up){ sparks.push({x:x,y:y,vx:(Math.random()-.5)*(big?4:1.6),vy:-(up?1:1.4+Math.random()*(big?5:2.4)),life:1,s:big?2:1.3}); }
     function frame(now){ raf=0; if(vis) raf=requestAnimationFrame(frame);
-      var e=now-t0, settled=e>POUR+COOL; if(settled&&!strike&&now-lastF<32) return; lastF=now;
+      var e=now-t0, settled=e>POUR+COOL; if(now-lastF<(strike?15:30)) return; lastF=now;
       if(!strike&&anvils.length&&e>POUR+1500&&e>nextStrike){ var av=anvils[Math.floor(Math.random()*anvils.length)]; strike={s0:e,x:av[0],y:av[1],hit:false,hitT:0}; }
       var heat=e<POUR?1:Math.max(0,1-(e-POUR)/COOL); heat=heat*heat*(3-2*heat);
       /* molten layer */
@@ -2030,9 +2168,9 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     var box=document.getElementById('drop'); if(!box) return;
     var path=document.getElementById('drop-path'), shine=document.getElementById('drop-shine'), arc=document.getElementById('angle-arc'), tan=document.getElementById('tangent'), th=document.getElementById('theta'), sh=document.getElementById('shadow'), coat=document.getElementById('coat-layer');
     var slider=document.getElementById('surf'), state=document.getElementById('drop-state'), note=document.getElementById('drop-note');
-    var CX=160, Y0=146, AREA=5200, cur=1, anim=0, played=false;
+    var CX=160, Y0=132, AREA=8200, cur=1, anim=0, played=false;
     function draw(u){
-      var t=(25+u*125)*Math.PI/180, R=Math.sqrt(AREA/(t-Math.sin(t)*Math.cos(t))), a=R*Math.sin(t), cy=Y0+R*Math.cos(t);
+      var t=(30+u*83)*Math.PI/180, R=Math.sqrt(AREA/(t-Math.sin(t)*Math.cos(t))), a=R*Math.sin(t), cy=Y0+R*Math.cos(t);
       var large=t>Math.PI/2?1:0;
       path.setAttribute('d','M'+(CX-a).toFixed(2)+' '+Y0+' A'+R.toFixed(2)+' '+R.toFixed(2)+' 0 '+large+' 1 '+(CX+a).toFixed(2)+' '+Y0+' Z');
       var s0=-Math.PI*0.80, s1=-Math.PI*0.62; shine.setAttribute('d','M'+(CX+R*0.72*Math.cos(s0)).toFixed(1)+' '+(cy+R*0.72*Math.sin(s0)).toFixed(1)+' A'+(R*0.72).toFixed(1)+' '+(R*0.72).toFixed(1)+' 0 0 1 '+(CX+R*0.72*Math.cos(s1)).toFixed(1)+' '+(cy+R*0.72*Math.sin(s1)).toFixed(1));
@@ -2042,8 +2180,8 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
       var r=Math.min(24,R*0.55); arc.setAttribute('d','M'+(px-r).toFixed(1)+' '+Y0+' A'+r.toFixed(1)+' '+r.toFixed(1)+' 0 0 1 '+(px+r*dx).toFixed(1)+' '+(Y0+r*dy).toFixed(1));
       var bx=-Math.cos(t/2), by=-Math.sin(t/2), lr=r+11; th.setAttribute('x',(px+bx*lr-5).toFixed(1)); th.setAttribute('y',(Y0+by*lr+6).toFixed(1));
       sh.setAttribute('rx',Math.max(10,a*0.95).toFixed(1));
-      coat.setAttribute('opacity',(0.15+u*0.75).toFixed(2));
-      var beads=u>0.55; state.textContent=beads?'Perla':(u>0.25?'Si posa':'Si spande');
+      coat.style.transform='scaleY('+(0.02+u*.98).toFixed(3)+')'; coat.setAttribute('opacity',Math.min(1,u*3).toFixed(2));
+      var beads=u>0.55; state.textContent=(beads?'Perla':(u>0.25?'Si posa':'Si spande'))+' · θ '+Math.round(t*180/Math.PI)+'°';
       note.textContent=beads?'Bassa energia superficiale: acqua e cibo restano sopra e scivolano via.':(u>0.25?'Via di mezzo: la goccia resta compatta, ma aderisce alla superficie.':'Alta energia superficiale: la goccia si spande e il cibo si attacca.');
     }
     function set(u){ cur=u; slider.value=Math.round(u*100); draw(u); }
@@ -2065,113 +2203,6 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
     closeB.addEventListener('click',close);
     lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!lb.hidden) close(); });
-  })();
-
-  /* tensile test */
-  (function(){
-    var cv=document.getElementById('tcv'); if(!cv) return;
-    var ctx=cv.getContext('2d'), W=cv.width, H=cv.height;
-    function fit(){ var cw=cv.clientWidth||W, d=Math.min(2.5,window.devicePixelRatio||1), bw=Math.round(cw*d), bh=Math.round(bw*H/W); if(cv.width!==bw||cv.height!==bh){ cv.width=bw; cv.height=bh; } ctx.setTransform(bw/W,0,0,bw/W,0,0); }
-    var tR=0; window.addEventListener('resize',function(){ clearTimeout(tR); tR=setTimeout(function(){ draw(); },150); });
-    var slider=document.getElementById('tstrain'), runB=document.getElementById('trun'), stageEl=document.getElementById('tstage');
-    var mats=[
-      {name:'Lega di Mg', ey:.02, sy:.55, eu:.115, su:1.0, ef:.16, sf:.84, neck:.42, tok:'--metals'},
-      {name:'Mg + particelle ceramiche', ey:.016, sy:.7, eu:.058, su:1.1, ef:.074, sf:1.04, neck:.12, tok:'--lab'}
-    ];
-    var m=0, u=0, anim=0, visible=false, started=false;
-    function sig(M,e){
-      if(e<=M.ey) return M.sy*e/M.ey;
-      if(e<=M.eu){ var x=(e-M.ey)/(M.eu-M.ey); return M.sy+(M.su-M.sy)*(1-(1-x)*(1-x)); }
-      var n=(e-M.eu)/(M.ef-M.eu); return M.su-(M.su-M.sf)*n*n;
-    }
-    var X0=268,X1=652,Y0=36,Y1=310, EMAX=.17, SMAX=1.2;
-    function px(e){return X0+(e/EMAX)*(X1-X0);} function py(sg){return Y1-(sg/SMAX)*(Y1-Y0);}
-    function tok(){ var cs=getComputedStyle(document.documentElement); function g(n,f){var v=cs.getPropertyValue(n).trim();return v||f;}
-      return {bg:g('--surface','#fff'),ink:g('--ink','#10151f'),muted:g('--muted','#566173'),line:g('--line','#d8dde6'),grid:g('--grid','#e2e6ed'),c0:g('--metals','#2d58c4'),c1:g('--lab','#a3561f')}; }
-    function txt(t,x,y,c,al,sz){ctx.font=(sz||12)+'px "IBM Plex Mono", ui-monospace, monospace';ctx.fillStyle=c;ctx.textAlign=al||'left';ctx.fillText(t,x,y);}
-    function stageOf(M,e,broken){
-      if(broken) return ['Rottura', M.neck<.2?'Si rompe quasi senza preavviso: le particelle aumentano la resistenza ma limitano l’allungamento.':'La strizione si lacera e il provino si spezza in due.'];
-      if(e<=M.ey) return ['Elastico','Il provino si allunga e tornerebbe indietro se scaricato.'];
-      if(e<=M.eu) return ['Plastico','Snerva e incrudisce: lo sforzo continua a salire mentre si deforma in modo permanente.'];
-      return ['Strizione','La deformazione si localizza al centro, la sezione si riduce e il carico cala.'];
-    }
-    function draw(){
-      fit(); var c=tok(), M=mats[m], e=u*M.ef, broken=u>=1, col=m?c.c1:c.c0;
-      ctx.clearRect(0,0,W,H); ctx.fillStyle=c.bg; ctx.fillRect(0,0,W,H);
-      /* chart */
-      ctx.strokeStyle=c.grid; ctx.lineWidth=1;
-      for(var gx=1;gx<6;gx++){ var xx=X0+gx*(X1-X0)/6; ctx.beginPath(); ctx.moveTo(xx,Y0); ctx.lineTo(xx,Y1); ctx.stroke(); }
-      for(var gy=1;gy<5;gy++){ var yy=Y1-gy*(Y1-Y0)/5; ctx.beginPath(); ctx.moveTo(X0,yy); ctx.lineTo(X1,yy); ctx.stroke(); }
-      ctx.strokeStyle=c.ink; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(X0,Y0-6); ctx.lineTo(X0,Y1); ctx.lineTo(X1+6,Y1); ctx.stroke();
-      txt('Deformazione',X1,Y1+22,c.muted,'right'); ctx.save(); ctx.translate(X0-14,Y0+30); ctx.rotate(-Math.PI/2); txt('Sforzo',0,0,c.muted,'right'); ctx.restore();
-      mats.forEach(function(N,idx){
-        if(idx===m) return;
-        ctx.strokeStyle=idx?c.c1:c.c0; ctx.globalAlpha=.28; ctx.lineWidth=1.6; ctx.setLineDash([5,4]); ctx.beginPath();
-        for(var q=0;q<=120;q++){ var ee=N.ef*q/120, X=px(ee), Y=py(sig(N,ee)); if(q) ctx.lineTo(X,Y); else ctx.moveTo(X,Y); }
-        ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
-      });
-      ctx.strokeStyle=col; ctx.globalAlpha=.18; ctx.lineWidth=2; ctx.beginPath();
-      for(var q2=0;q2<=160;q2++){ var e2=M.ef*q2/160, X2=px(e2), Y2=py(sig(M,e2)); if(q2) ctx.lineTo(X2,Y2); else ctx.moveTo(X2,Y2); }
-      ctx.stroke(); ctx.globalAlpha=1;
-      ctx.strokeStyle=col; ctx.lineWidth=3; ctx.lineJoin='round'; ctx.beginPath();
-      var steps=Math.max(1,Math.round(160*u));
-      for(var q3=0;q3<=steps;q3++){ var e3=e*q3/steps, X3=px(e3), Y3=py(sig(M,e3)); if(q3) ctx.lineTo(X3,Y3); else ctx.moveTo(X3,Y3); }
-      ctx.stroke();
-      if(u>0){
-        if(e>=M.ey){ txt('yield',px(M.ey)+8,py(M.sy)+14,c.muted); }
-        if(e>=M.eu){ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(px(M.eu),py(M.su),3.5,0,6.283); ctx.fill(); txt('UTS',px(M.eu),py(M.su)-10,c.ink,'center'); }
-        if(broken){ var fx=px(M.ef), fy=py(M.sf); ctx.strokeStyle=c.ink; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(fx-5,fy-5); ctx.lineTo(fx+5,fy+5); ctx.moveTo(fx+5,fy-5); ctx.lineTo(fx-5,fy+5); ctx.stroke(); txt('fracture',fx-8,fy+22,c.muted,'right'); }
-        else { ctx.fillStyle=c.bg; ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(px(e),py(sig(M,e)),6,0,6.283); ctx.fill(); ctx.stroke(); }
-      }
-      /* specimen */
-      var cx=120, el=e*400, top=48, gTop=88, L=110+el, mid=gTop+L/2, gw=13, sw=26, yb=gTop+L+36;
-      var neckAmt=e>M.eu?M.neck*Math.min(1,(e-M.eu)/(M.ef-M.eu)):0;
-      var gr=ctx.createLinearGradient(cx-sw,0,cx+sw,0); gr.addColorStop(0,'#8e98a8'); gr.addColorStop(.45,'#e3e8ef'); gr.addColorStop(1,'#7f8999');
-      function halfW(y){ return gw*(1-neckAmt*Math.exp(-Math.pow((y-mid)/16,2))); }
-      function grip(y,h){ ctx.fillStyle='#2b313c'; ctx.fillRect(cx-46,y,92,h); ctx.fillStyle='#b9c1cd'; ctx.fillRect(cx-30,y+(h>0?4:-4),60,h>0?h-8:h+8); }
-      ctx.fillStyle='#2b313c'; ctx.fillRect(cx-46,top-36,92,40);
-      ctx.fillStyle='#2b313c'; ctx.fillRect(cx-46,yb-4,92,40);
-      ctx.fillStyle='#c4cbd6'; ctx.fillRect(cx-32,top-30,64,30); ctx.fillRect(cx-32,yb,64,30);
-      function body(y0,y1,brk,isTop){
-        ctx.fillStyle=gr; ctx.strokeStyle=c.ink; ctx.lineWidth=1.2; ctx.beginPath();
-        var ys=[], y;
-        for(y=y0;y<=y1;y+=2) ys.push(y); ys.push(y1);
-        function wAt(yv){ if(yv<gTop) return sw-(sw-gw)*Math.max(0,Math.min(1,(yv-(gTop-14))/14)); if(yv>gTop+L) return sw-(sw-gw)*Math.max(0,Math.min(1,((gTop+L+14)-yv)/14)); return halfW(yv); }
-        ctx.moveTo(cx-wAt(ys[0]),ys[0]);
-        ys.forEach(function(yv){ ctx.lineTo(cx-wAt(yv),yv); });
-        if(brk){ var w=wAt(y1); if(isTop){ ctx.lineTo(cx-w*.3,y1+3); ctx.lineTo(cx+w*.2,y1-2); ctx.lineTo(cx+w,y1+2); } else { ctx.lineTo(cx-w*.3,y1-3); ctx.lineTo(cx+w*.2,y1+2); ctx.lineTo(cx+w,y1-2); } }
-        for(var k2=ys.length-1;k2>=0;k2--) ctx.lineTo(cx+wAt(ys[k2]),ys[k2]);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-      }
-      if(!broken){ body(top,yb,false); }
-      else { body(top,mid-4,true,true); body(mid+8,yb,false,false); }
-      ctx.strokeStyle=col; ctx.lineWidth=2; ctx.fillStyle=col;
-      var ax=cx+64;
-      function arrow(y,dir){ ctx.beginPath(); ctx.moveTo(ax,y); ctx.lineTo(ax,y+dir*18); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ax,y+dir*24); ctx.lineTo(ax-6,y+dir*14); ctx.lineTo(ax+6,y+dir*14); ctx.closePath(); ctx.fill(); }
-      arrow(top-8,-1); arrow(yb+12,1);
-      txt('F',ax+10,top-18,col); txt('F',ax+10,yb+32,col);
-      txt('tratto utile',cx+34,mid+4,c.muted);
-      var st=stageOf(M,e,broken); stageEl.innerHTML='<b>'+st[0]+'</b>'+st[1];
-    }
-    function setU(v,fromSlider){ u=Math.max(0,Math.min(1,v)); if(!fromSlider) slider.value=Math.round(u*1000); draw(); }
-    slider.addEventListener('input',function(){ cancelAnimationFrame(anim); anim=0; started=true; setU(slider.value/1000,true); runB.textContent='Avvia la prova'; });
-    document.querySelectorAll('.tensile .mode').forEach(function(b){ b.addEventListener('click',function(){
-      m=+b.dataset.m; document.querySelectorAll('.tensile .mode').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
-      slider.style.accentColor=m?'var(--lab)':'var(--metals)'; draw(); }); });
-    function run(){
-      started=true; cancelAnimationFrame(anim);
-      if(reduce){ setU(1); return; }
-      var t0=performance.now(), from=u>=1?0:u, dur=3400*(1-from);
-      runB.textContent='In corso';
-      function step(now){ var k=Math.min(1,(now-t0)/dur); setU(from+(1-from)*k); if(k<1) anim=requestAnimationFrame(step); else { anim=0; runB.textContent='Ripeti'; } }
-      anim=requestAnimationFrame(step);
-    }
-    runB.addEventListener('click',run);
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!started){ u=0; run(); } }); },{threshold:.5}).observe(cv);
-    }
-    setU(.62); u=.62; draw();
-    micros.push({repaint:draw});
   })();
 
   /* recycling bench */
@@ -2343,5 +2374,14 @@ button.cell:hover small,button.cell[aria-pressed="true"] small{color:#fff}
 })();
 </script>
 
+<script src="js/tensile.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/fire.js"></script>
+<script src="js/printer.js"></script>
+<script src="js/grounds.js"></script>
+<script>
+/* the 3D pan loads only when Plate I is close */
+(function(){ var f=document.querySelector('.pan-frame'); if(!f||!('IntersectionObserver' in window)) return; var o=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ o.disconnect(); import('./js/pan3d.js').catch(function(){}); } },{rootMargin:'900px 0px'}); o.observe(f); })();
+</script>
 </body>
 </html>
